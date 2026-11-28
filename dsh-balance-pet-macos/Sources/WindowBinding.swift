@@ -20,14 +20,19 @@ enum DSHWindowWatcher {
         case unknown
     }
 
-    /// `com.deepseek.dsh` is the shipped identifier of `DeepSeek Harness.app`;
-    /// the aliases keep older or self-built desktop bundles working.
+    /// `ai.deepseek.dsh.desktop` ships as `DSH Desktop`, and
+    /// `ai.deepseek.dsh.desktop.next` ships as `DSH NEXT`; either one keeps the
+    /// pet on screen. The aliases keep older or self-built bundles working.
     static let targetBundleIdentifiers: Set<String> = [
+        "ai.deepseek.dsh.desktop",
+        "ai.deepseek.dsh.desktop.next",
         "com.deepseek.dsh", "com.deepseek.harness", "com.deepseek.desktop",
     ]
 
     /// Fallback for builds whose bundle identifier is missing or customised.
-    static let targetNames: Set<String> = ["dsh-desktop", "dsh desktop", "deepseek harness"]
+    static let targetNames: Set<String> = [
+        "dsh-desktop", "dsh desktop", "dsh next", "deepseek harness",
+    ]
 
     /// Smallest window that counts as a real host window; app-owned helper and
     /// status windows are 1×1 or otherwise tiny.

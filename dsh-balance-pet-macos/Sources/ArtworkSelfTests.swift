@@ -253,6 +253,7 @@ enum ArtworkSelfTests {
         expressionTests(expect)
         cornerAndMirrorTests(expect)
         duckTests(expect)
+        windowTargetTests(expect)
         offlineArtworkTests(expect)
         stateTests(expect)
         if let url = PetPaths.soundURL, let sound = NSSound(contentsOf: url, byReference: false) {
@@ -401,6 +402,19 @@ enum ArtworkSelfTests {
         expect(ducking.isDucking, "duck: the pet counts as petted while the button is held")
         ducking.endDuck()
         expect(ducking.isDucking, "duck: the release keeps the spring-back running")
+    }
+
+    /// Both desktop builds must keep the pet on screen: the classic DSH Desktop
+    /// and the newer DSH NEXT.
+    private static func windowTargetTests(_ expect: (Bool, String) -> Void) {
+        let identifiers = DSHWindowWatcher.targetBundleIdentifiers
+        let names = DSHWindowWatcher.targetNames
+        expect(identifiers.contains("ai.deepseek.dsh.desktop"),
+               "window binding: recognises DSH Desktop")
+        expect(identifiers.contains("ai.deepseek.dsh.desktop.next"),
+               "window binding: recognises DSH NEXT")
+        expect(names.contains("dsh desktop") && names.contains("dsh next"),
+               "window binding: falls back to both executable names")
     }
 
     /// Each face must draw a different picture, and each keeps the text on the
